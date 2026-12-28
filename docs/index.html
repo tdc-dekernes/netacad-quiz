@@ -29,6 +29,16 @@ td.en{direction:ltr;text-align:left;font-weight:600;color:var(--navy);font-size:
 .links a:hover{background:#E2ECF6}
 footer{margin-top:22px;text-align:center;font-size:12px;color:#8B9AA8}
 footer b{color:var(--navy)}
+.block{margin-top:24px}
+.block h2{font-size:16.5px;color:var(--navy);margin:0 0 3px;border-right:4px solid var(--gold);padding-right:9px}
+.hint{font-size:13px;color:var(--muted);margin:0 0 10px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.card{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;color:var(--ink);box-shadow:0 3px 10px rgba(16,38,63,.05)}
+.card b{display:block;color:var(--navy);font-size:14.5px}
+.card span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.card:hover{background:#FBFDFF;border-color:#BFD7EA}
+@media(max-width:600px){
+  .cards{grid-template-columns:1fr}
 @media(max-width:600px){
   h1{font-size:17px}
   th,td{padding:9px 6px}
@@ -53,11 +63,64 @@ footer b{color:var(--navy)}
   <div class="lead">
     كل مواد الموديولات ١-١٧ في مكان واحد: لكل موديول <b>مذكرة مراجعة بالعربي</b> و<b>بنك أسئلة بالعربي</b> و<b>بنك أسئلة بالإنجليزي</b>.
     الملفات PDF بتفتح على الموبايل والكمبيوتر، ومحتواها من كورس Networking Basics.
+    وفي نفس الصفحة: كويزات المسارات الأربعة، وكويزات العربي والدراسات بفيديوهاتها وبنوك أسئلتها.
   </div>
   <a class="quiz" href="steps.html" style="background:linear-gradient(150deg,#08203C,#123A63);color:#fff">خطوات التسجيل والامتحان — خطوة بخطوة <span style="color:#BBD6EA">فورم المديرية · الأكاديمية · الامتحان</span></a>
   <a class="quiz" href="videos.html" style="background:#fff;color:#08203C;border:1px solid var(--line)">فيديوهات المبادرة والكويز <span style="color:#5A6B7C">التسجيل الكامل · ترويجي · شرح · تيزر</span></a>
-  <a class="quiz" href="quiz.html">اختبار تدريبي تفاعلي — الموديول الأول <span>٤٠ سؤال عشوائي من ١٠٠ · نسبة النجاح ٧٠٪</span></a>
-  <a class="quiz" href="quiz2.html">اختبار تدريبي تفاعلي — الموديول الثاني <span>٤٠ سؤال عشوائي من ١٠٠ · نسبة النجاح ٧٠٪</span></a>
+  <section class="block">
+    <h2>مسارات المبادرة</h2>
+    <p class="hint">أربعة مسارات، ولكل مسار كويز شامل لكل موديولاته: ٢٠٠ سؤال في بنك كل مسار، ٤٠ سؤالًا عشوائيًا في كل محاولة، والنجاح ٢٨ من ٤٠.</p>
+    <div class="cards">
+      <a class="card" href="quiz-networking.html"><b>مسار الشبكات — Networking Basics</b><span>١٧ موديول · كويز المسار كامل</span></a>
+      <a class="card" href="quiz-cyber.html"><b>مسار الأمن السيبراني — Introduction to Cybersecurity</b><span>٥ موديولات · كويز المسار كامل</span></a>
+      <a class="card" href="quiz-data.html"><b>مسار تحليل البيانات — Data Analytics Essentials</b><span>١٠ موديولات · كويز المسار كامل</span></a>
+      <a class="card" href="quiz-support.html"><b>مسار الدعم الفني — IT Customer Support Basics</b><span>موديولان · كويز المسار كامل</span></a>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>فيديوهات المسارات</h2>
+    <p class="hint">فيديوهات شرح الكويز والترويج — بتفتح من درايف.</p>
+    <div class="cards">
+      <a class="card" href="https://drive.google.com/drive/folders/1WEldwhAJTs5EuI5ZnkkzwUOO5cgcxMoC"><b>فيديوهات شرح كويزات المسارات</b><span>شرح الكويز + ترويجي · فولدر درايف</span></a>
+      <a class="card" href="https://drive.google.com/drive/folders/1mUm92Z0r1QJe-8ESb1pKau1Fc8Xta7oh"><b>الفيديوهات الترويجية للمبادرة</b><span>ترويج · فولدر درايف</span></a>
+    </div>
+    <div class="links" style="margin-top:10px">
+      <a href="https://drive.google.com/file/d/1chAdxEQ6ewTPEGwsSkD-pdCY3bMteQQd/view">شرح كويز الموديول ١</a>
+      <a href="https://drive.google.com/file/d/1S9j2MJDZ2aIE8x6SG5f-m8ccib4CcfCB/view">شرح كويز الموديول ٣</a>
+      <a href="https://drive.google.com/file/d/1QkI3K6eJ3mrt7egf5gAIWcGRrbzi_yix/view">شرح كويز الموديول ٤</a>
+      <a href="https://drive.google.com/file/d/1enMKOy40zmWeX5bkOeD8nK5VZ8thSoA1/view">ترويجي — الموديول ١</a>
+      <a href="https://drive.google.com/file/d/1NqYtvuUAQPT7tIJ2aYMzoqyWn9DV2hfl/view">ترويجي — الموديول ٢</a>
+      <a href="videos.html">كل فيديوهات المبادرة على الموقع</a>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>كويزات المواد — الصف الثالث الإعدادي</h2>
+    <p class="hint">اختبارات تدريبية بدون تسجيل، والنتيجة تظهر فورًا مع مراجعة الإجابات.</p>
+    <div class="cards">
+      <a class="card" href="https://tdc-dekernes.github.io/arabic-quiz/"><b>كويز اللغة العربية</b><span>٢٠٩ أسئلة · الترم الأول</span></a>
+      <a class="card" href="https://tdc-dekernes.github.io/social-quiz/"><b>كويز الدراسات الاجتماعية</b><span>٩٩ سؤالًا · الترم الأول</span></a>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>فيديوهات شرح المواد</h2>
+    <div class="cards">
+      <a class="card" href="https://drive.google.com/drive/folders/1Z_71UYAYMeoAioA_0qLIUTsnWcUW2UR4"><b>فيديوهات شرح العربي</b><span>٣ وحدات · بتفتح من درايف</span></a>
+      <a class="card" href="https://drive.google.com/drive/folders/1U331YHBHrNrH6fOLw0meQQYamVb0hhiT"><b>فيديوهات شرح الدراسات</b><span>٤ وحدات · بتفتح من درايف</span></a>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>بنوك الأسئلة والمذكرات</h2>
+    <div class="cards">
+      <a class="card" href="bank-arabic.pdf"><b>بنك أسئلة اللغة العربية — ٢٠٩ سؤالًا</b><span>بالإجابات · PDF</span></a>
+      <a class="card" href="bank-social.pdf"><b>بنك أسئلة الدراسات الاجتماعية — ٩٩ سؤالًا</b><span>بالإجابات · PDF</span></a>
+      <a class="card" href="https://drive.google.com/file/d/1L7m8vTRC5mztcTYuuuD5--tttwsyQD7y/view"><b>مذكرة الدراسات الاجتماعية — الترم الأول</b><span>PDF · على درايف</span></a>
+    </div>
+  </section>
+
   <table>
     <thead><tr><th>#</th><th>الموديول</th><th>الملفات</th></tr></thead>
     <tbody>
