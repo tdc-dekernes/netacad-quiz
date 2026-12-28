@@ -51,7 +51,10 @@ h2.sec{font-size:18px;color:var(--navy);margin:22px 0 4px;border-right:5px solid
 .hint{font-size:13px;color:var(--muted);margin:0 0 10px}
 .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .card{display:block;background:#fff;border:1px solid var(--line);border-right:4px solid var(--blue);border-radius:12px;padding:12px 14px;text-decoration:none;color:var(--ink);box-shadow:0 3px 10px rgba(16,38,63,.05)}
-.card b{display:block;color:var(--navy);font-size:14.5px}
+.card b{display:flex;align-items:center;gap:7px;color:var(--navy);font-size:14.5px}
+.card b .ic{flex:0 0 22px;width:22px;height:22px;display:grid;place-items:center;border-radius:6px;background:#EEF4FA;color:#1F6FB2}
+.card.gold b .ic{background:#FBF1D8;color:#8A6A16}
+.card b .ic svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .card span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
 .card:hover{background:#FBFDFF;border-color:#BFD7EA;border-right-color:var(--gold)}
 .card.gold{border-right-color:var(--gold)}
@@ -65,6 +68,18 @@ th{background:var(--navy);color:#fff;font-size:12.5px;font-weight:700}
 tr:last-child td{border-bottom:0}
 td.num{font-weight:800;color:var(--navy);width:46px}
 td.en{direction:ltr;text-align:left;font-weight:600;color:var(--navy);font-size:13.5px}
+.vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.vcard{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 3px 12px rgba(16,38,63,.07);display:flex;flex-direction:column}
+.vcard .vthumb{position:relative;display:block;width:100%;padding:0;border:0;background:#0B2545;cursor:pointer;line-height:0}
+.vcard .vthumb img{width:100%;height:auto;display:block;aspect-ratio:3/4;object-fit:cover;opacity:.95}
+.vcard .vthumb .playicon{position:absolute;inset:0;display:grid;place-items:center}
+.vcard .vthumb .playicon i{width:46px;height:46px;border-radius:50%;background:rgba(200,162,74,.94);display:grid;place-items:center;font-style:normal;font-size:18px;color:#08203C;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.vcard .vdur{position:absolute;bottom:8px;left:8px;background:rgba(8,32,60,.85);color:#fff;font-size:11px;font-weight:800;border-radius:6px;padding:2px 7px}
+.vcard .vmeta{padding:9px 11px 11px}
+.vcard .vmeta b{display:block;color:var(--navy);font-size:13.5px}
+.vcard .vmeta span{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}
+.vcard video{width:100%;display:block;background:#000;aspect-ratio:9/16;object-fit:contain}
+@media(max-width:600px){.vgrid{grid-template-columns:repeat(2,1fr);gap:8px}.vcard .vmeta b{font-size:12px}.vcard .vmeta span{font-size:10.5px}}
 footer{margin-top:26px;background:#08203C;color:#BBD6EA;padding:18px 0 22px;text-align:center;font-size:12.5px}
 footer .fl{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
 footer img{width:38px;height:38px;border-radius:50%;background:#fff;padding:2px}
@@ -140,11 +155,11 @@ footer a{color:#BBD6EA}
     <a class="back" href="#home">→ رجوع للرئيسية</a>
     <div class="lead">مبادرة مليون رخصة دولية — اختار اللي إنت عايزه من الخمس حاجات دي، كل واحدة صفحة لوحدها.</div>
     <div class="cards">
-      <a class="card" href="#tracks"><b>المسارات الأربعة</b><span>شبكات · أمن سيبراني · تحليل بيانات · دعم فني</span></a>
-      <a class="card" href="#quizzes"><b>كويزات المسارات</b><span>٤ كويزات — كويز شامل لكل مسار</span></a>
-      <a class="card" href="#modules"><b>مذكرات وبنوك الموديولات ١–١٧</b><span>مذكرة عربي + بنك عربي + بنك إنجليزي لكل موديول</span></a>
-      <a class="card" href="#steps"><b>خطوات التسجيل والامتحان</b><span>فيديو الخمس خطوات + الخطوات بالصور</span></a>
-      <a class="card wide" href="#videos"><b>فيديوهات شرح المسارات</b><span>فيديوهات الشرح والترويج — بتفتح من درايف</span></a>
+      <a class="card" href="#tracks"><b><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18"/></svg></span>المسارات الأربعة</b><span>شبكات · أمن سيبراني · تحليل بيانات · دعم فني</span></a>
+      <a class="card" href="#quizzes"><b><span class="ic"><svg viewBox="0 0 24 24"><path d="M9 5h9M9 12h9M9 19h9"/><path d="M4 5l1.5 1.5L8 4"/><path d="M4 12l1.5 1.5L8 11"/><path d="M4 19l1.5 1.5L8 18"/></svg></span>كويزات المسارات</b><span>٤ كويزات — كويز شامل لكل مسار</span></a>
+      <a class="card" href="#modules"><b><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 016.5 3H19v15H6.5A2.5 2.5 0 004 20.5z"/><path d="M8 7h7M8 11h7"/></svg></span>مذكرات وبنوك الموديولات ١–١٧</b><span>مذكرة عربي + بنك عربي + بنك إنجليزي لكل موديول</span></a>
+      <a class="card" href="#steps"><b><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 19h5v-5H4z"/><path d="M9 14h5V9H9z"/><path d="M14 9h5V4h-5z"/></svg></span>خطوات التسجيل والامتحان</b><span>فيديو الخمس خطوات + الخطوات بالصور</span></a>
+      <a class="card wide" href="#videos"><b><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5z"/></svg></span>فيديوهات شرح المسارات</b><span>فيديوهات الشرح والترويج — بتفتح من درايف</span></a>
     </div>
   </section>
   <section id="view-tracks" class="view">
@@ -194,11 +209,31 @@ footer a{color:#BBD6EA}
     </div>
 
     <h2 class="sec">فيديوهات شرح الموديولات (مسار الشبكات)</h2>
-    <div class="links">
-      <a href="https://drive.google.com/file/d/1chAdxEQ6ewTPEGwsSkD-pdCY3bMteQQd/view">شرح كويز الموديول ١</a>
-      <a href="https://drive.google.com/file/d/1S9j2MJDZ2aIE8x6SG5f-m8ccib4CcfCB/view">شرح كويز الموديول ٣</a>
-      <a href="https://drive.google.com/file/d/1QkI3K6eJ3mrt7egf5gAIWcGRrbzi_yix/view">شرح كويز الموديول ٤</a>
-      <a href="#videos">باقي الفيديوهات</a>
+    <div class="vgrid">
+      <div class="vcard" data-src="videos/mod1-quiz.mp4">
+        <button class="vthumb" type="button" aria-label="شغّل: شرح كويز الموديول ١">
+          <img src="videos/p-mod1-quiz.jpg" alt="" loading="lazy">
+          <span class="playicon"><i>▶</i></span>
+          <span class="vdur">1:18</span>
+        </button>
+        <div class="vmeta"><b>شرح كويز الموديول ١</b><span>بيشتغل هنا في الصفحة</span></div>
+      </div>
+      <div class="vcard" data-src="videos/mod3-quiz.mp4">
+        <button class="vthumb" type="button" aria-label="شغّل: شرح كويز الموديول ٣">
+          <img src="videos/p-mod3-quiz.jpg" alt="" loading="lazy">
+          <span class="playicon"><i>▶</i></span>
+          <span class="vdur">1:00</span>
+        </button>
+        <div class="vmeta"><b>شرح كويز الموديول ٣</b><span>بيشتغل هنا في الصفحة</span></div>
+      </div>
+      <div class="vcard" data-src="videos/mod4-quiz.mp4">
+        <button class="vthumb" type="button" aria-label="شغّل: شرح كويز الموديول ٤">
+          <img src="videos/p-mod4-quiz.jpg" alt="" loading="lazy">
+          <span class="playicon"><i>▶</i></span>
+          <span class="vdur">0:53</span>
+        </button>
+        <div class="vmeta"><b>شرح كويز الموديول ٤</b><span>بيشتغل هنا في الصفحة</span></div>
+      </div>
     </div>
   </section>
   <section id="view-quizzes" class="view">
@@ -206,10 +241,10 @@ footer a{color:#BBD6EA}
     <h2 class="sec">كويزات المسارات الأربعة</h2>
     <p class="hint">كل كويز بياخد ٤٠ سؤالًا عشوائيًا من بنك ٢٠٠ سؤال للمسار، والنجاح ٢٨ من ٤٠. دي الكويزات بس — المسارات في صفحة لوحدها.</p>
     <div class="cards">
-      <a class="card gold wide" href="quiz-networking.html"><b>كويز مسار الشبكات — Networking Basics</b><span>٤٠ سؤالًا من ٢٠٠ · النتيجة فورًا</span></a>
-      <a class="card gold wide" href="quiz-cyber.html"><b>كويز مسار الأمن السيبراني — Introduction to Cybersecurity</b><span>٤٠ سؤالًا من ٢٠٠ · النتيجة فورًا</span></a>
-      <a class="card gold wide" href="quiz-data.html"><b>كويز مسار تحليل البيانات — Data Analytics Essentials</b><span>٤٠ سؤالًا من ٢٠٠ · النتيجة فورًا</span></a>
-      <a class="card gold wide" href="quiz-support.html"><b>كويز مسار الدعم الفني — IT Customer Support Basics</b><span>٤٠ سؤالًا من ٢٠٠ · النتيجة فورًا</span></a>
+      <a class="card gold wide" href="quiz-networking.html"><b><span class="ic"><svg viewBox="0 0 24 24"><path d="M9 5h9M9 12h9M9 19h9"/><path d="M4 5l1.5 1.5L8 4"/><path d="M4 12l1.5 1.5L8 11"/><path d="M4 19l1.5 1.5L8 18"/></svg></span>كويز مسار الشبكات — Networking Basics</b><span>٤٠ سؤالًا من ٢٠٠ · النتيجة فورًا</span></a>
+      <a class="card gold wide" href="quiz-cyber.html"><b><span class="ic"><svg viewBox="0 0 24 24"><path d="M9 5h9M9 12h9M9 19h9"/><path d="M4 5l1.5 1.5L8 4"/><path d="M4 12l1.5 1.5L8 11"/><path d="M4 19l1.5 1.5L8 18"/></svg></span>كويز مسار الأمن السيبراني — Introduction to Cybersecurity</b><span>٤٠ سؤالًا من ٢٠٠ · النتيجة فورًا</span></a>
+      <a class="card gold wide" href="quiz-data.html"><b><span class="ic"><svg viewBox="0 0 24 24"><path d="M9 5h9M9 12h9M9 19h9"/><path d="M4 5l1.5 1.5L8 4"/><path d="M4 12l1.5 1.5L8 11"/><path d="M4 19l1.5 1.5L8 18"/></svg></span>كويز مسار تحليل البيانات — Data Analytics Essentials</b><span>٤٠ سؤالًا من ٢٠٠ · النتيجة فورًا</span></a>
+      <a class="card gold wide" href="quiz-support.html"><b><span class="ic"><svg viewBox="0 0 24 24"><path d="M9 5h9M9 12h9M9 19h9"/><path d="M4 5l1.5 1.5L8 4"/><path d="M4 12l1.5 1.5L8 11"/><path d="M4 19l1.5 1.5L8 18"/></svg></span>كويز مسار الدعم الفني — IT Customer Support Basics</b><span>٤٠ سؤالًا من ٢٠٠ · النتيجة فورًا</span></a>
     </div>
   </section>
   <section id="view-modules" class="view">
@@ -243,35 +278,77 @@ footer a{color:#BBD6EA}
     <a class="back" href="#initiative">→ رجوع للمبادرة</a>
     <h2 class="sec">خطوات التسجيل والامتحان</h2>
     <p class="hint">فيديو الخمس خطوات من الفورم لحد الامتحان، وصفحة الخطوات بالصور.</p>
-    <div class="cards">
-      <a class="card gold wide" href="videos/registration-full.mp4"><b>فيديو خطوات التسجيل كامل</b><span>من الفورم لأكاديمية سيسكو للامتحان</span></a>
-      <a class="card gold wide" href="steps.html"><b>خطوات التسجيل بالصور</b><span>فورم المديرية · الأكاديمية · الامتحان</span></a>
+    <div class="vgrid">
+      <div class="vcard" data-src="videos/registration-full.mp4">
+        <button class="vthumb" type="button" aria-label="شغّل: خطوات التسجيل كامل">
+          <img src="videos/p-registration-full.jpg" alt="" loading="lazy">
+          <span class="playicon"><i>▶</i></span>
+          <span class="vdur">—</span>
+        </button>
+        <div class="vmeta"><b>خطوات التسجيل كامل</b><span>من الفورم لأكاديمية سيسكو للامتحان</span></div>
+      </div>
+    </div>
+    <div class="cards" style="margin-top:10px">
+      <a class="card gold wide" href="steps.html"><b><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 19h5v-5H4z"/><path d="M9 14h5V9H9z"/><path d="M14 9h5V4h-5z"/></svg></span>خطوات التسجيل بالصور</b><span>فورم المديرية · الأكاديمية · الامتحان</span></a>
     </div>
   </section>
   <section id="view-videos" class="view">
     <a class="back" href="#initiative">→ رجوع للمبادرة</a>
-    <h2 class="sec">فيديوهات شرح المسارات</h2>
-    <p class="hint">فيديوهات شرح الكويزات والفيديوهات الترويجية — بتفتح من درايف.</p>
-    <div class="cards">
-      <a class="card wide" href="https://drive.google.com/drive/folders/1WEldwhAJTs5EuI5ZnkkzwUOO5cgcxMoC"><b>فيديوهات شرح كويزات المسارات</b><span>شرح الكويز + ترويجي · فولدر درايف</span></a>
-      <a class="card wide" href="https://drive.google.com/drive/folders/1mUm92Z0r1QJe-8ESb1pKau1Fc8Xta7oh"><b>الفيديوهات الترويجية للمبادرة</b><span>ترويج · فولدر درايف</span></a>
+    <h2 class="sec">فيديوهات شرح كويزات الموديولات</h2>
+    <p class="hint">دوس على أي فيديو وهو بيشتغل هنا في نفس الصفحة — من غير ما تخرج منها.</p>
+    <div class="vgrid">
+      <div class="vcard" data-src="videos/mod1-quiz.mp4">
+        <button class="vthumb" type="button" aria-label="شغّل: شرح كويز الموديول ١">
+          <img src="videos/p-mod1-quiz.jpg" alt="" loading="lazy">
+          <span class="playicon"><i>▶</i></span>
+          <span class="vdur">1:18</span>
+        </button>
+        <div class="vmeta"><b>شرح كويز الموديول ١</b><span>بيشتغل هنا في الصفحة</span></div>
+      </div>
+      <div class="vcard" data-src="videos/mod3-quiz.mp4">
+        <button class="vthumb" type="button" aria-label="شغّل: شرح كويز الموديول ٣">
+          <img src="videos/p-mod3-quiz.jpg" alt="" loading="lazy">
+          <span class="playicon"><i>▶</i></span>
+          <span class="vdur">1:00</span>
+        </button>
+        <div class="vmeta"><b>شرح كويز الموديول ٣</b><span>بيشتغل هنا في الصفحة</span></div>
+      </div>
+      <div class="vcard" data-src="videos/mod4-quiz.mp4">
+        <button class="vthumb" type="button" aria-label="شغّل: شرح كويز الموديول ٤">
+          <img src="videos/p-mod4-quiz.jpg" alt="" loading="lazy">
+          <span class="playicon"><i>▶</i></span>
+          <span class="vdur">0:53</span>
+        </button>
+        <div class="vmeta"><b>شرح كويز الموديول ٤</b><span>بيشتغل هنا في الصفحة</span></div>
+      </div>
     </div>
-    <h2 class="sec">فيديوهات فردية</h2>
-    <div class="links">
-      <a href="https://drive.google.com/file/d/1chAdxEQ6ewTPEGwsSkD-pdCY3bMteQQd/view">شرح كويز الموديول ١</a>
-      <a href="https://drive.google.com/file/d/1S9j2MJDZ2aIE8x6SG5f-m8ccib4CcfCB/view">شرح كويز الموديول ٣</a>
-      <a href="https://drive.google.com/file/d/1QkI3K6eJ3mrt7egf5gAIWcGRrbzi_yix/view">شرح كويز الموديول ٤</a>
-      <a href="https://drive.google.com/file/d/1enMKOy40zmWeX5bkOeD8nK5VZ8thSoA1/view">ترويجي — الموديول ١</a>
-      <a href="https://drive.google.com/file/d/1NqYtvuUAQPT7tIJ2aYMzoqyWn9DV2hfl/view">ترويجي — الموديول ٢</a>
-      <a href="videos.html">كل فيديوهات المبادرة</a>
+    <h2 class="sec">الفيديوهات الترويجية</h2>
+    <div class="vgrid">
+      <div class="vcard" data-src="videos/mod1-promo.mp4">
+        <button class="vthumb" type="button" aria-label="شغّل: ترويجي — الموديول ١">
+          <img src="videos/p-mod1-promo.jpg" alt="" loading="lazy">
+          <span class="playicon"><i>▶</i></span>
+          <span class="vdur">0:30</span>
+        </button>
+        <div class="vmeta"><b>ترويجي — الموديول ١</b><span>بيشتغل هنا في الصفحة</span></div>
+      </div>
+      <div class="vcard" data-src="videos/mod2-promo.mp4">
+        <button class="vthumb" type="button" aria-label="شغّل: ترويجي — الموديول ٢">
+          <img src="videos/p-mod2-promo.jpg" alt="" loading="lazy">
+          <span class="playicon"><i>▶</i></span>
+          <span class="vdur">0:10</span>
+        </button>
+        <div class="vmeta"><b>ترويجي — الموديول ٢</b><span>بيشتغل هنا في الصفحة</span></div>
+      </div>
     </div>
   </section>
+
   <section id="view-subjects" class="view">
     <a class="back" href="#home">→ رجوع للرئيسية</a>
     <div class="lead">أنشطة صفية للصف الثالث الإعدادي — الترم الأول. اختار المادة، وكل مادة بتفتح لوحدها: كويزها وبنكها ومذكراتها وفيديوهاتها بس.</div>
     <div class="cards">
-      <a class="card gold wide" href="#arabic"><b>اللغة العربية</b><span>كويز ٢٠٩ أسئلة · مذكرات الوحدات · بنك أسئلة · فيديوهات شرح</span></a>
-      <a class="card gold wide" href="#social"><b>الدراسات الاجتماعية</b><span>كويز ٩٩ سؤالًا · مذكرة الترم · بنك أسئلة · فيديوهات شرح</span></a>
+      <a class="card gold wide" href="#arabic"><b><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 4l8 4-8 4-8-4z"/><path d="M6 10v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg></span>اللغة العربية</b><span>كويز ٢٠٩ أسئلة · مذكرات الوحدات · بنك أسئلة · فيديوهات شرح</span></a>
+      <a class="card gold wide" href="#social"><b><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 4l8 4-8 4-8-4z"/><path d="M6 10v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg></span>الدراسات الاجتماعية</b><span>كويز ٩٩ سؤالًا · مذكرة الترم · بنك أسئلة · فيديوهات شرح</span></a>
     </div>
   </section>
   <section id="view-arabic" class="view">
@@ -279,20 +356,43 @@ footer a{color:#BBD6EA}
     <h2 class="sec">اللغة العربية — الصف الثالث الإعدادي</h2>
     <p class="hint">الترم الأول · الكويز، المذكرات، بنك الأسئلة، وفيديوهات الشرح — العربي بس.</p>
     <div class="cards">
-      <a class="card gold wide" href="https://tdc-dekernes.github.io/arabic-quiz/"><b>كويز اللغة العربية</b><span>٢٠٩ أسئلة · بدون تسجيل · النتيجة فورًا</span></a>
-      <a class="card gold wide" href="bank-arabic.pdf"><b>بنك أسئلة اللغة العربية</b><span>٢٠٩ سؤال بالإجابات · PDF</span></a>
+      <a class="card gold wide" href="https://tdc-dekernes.github.io/arabic-quiz/"><b><span class="ic"><svg viewBox="0 0 24 24"><path d="M9 5h9M9 12h9M9 19h9"/><path d="M4 5l1.5 1.5L8 4"/><path d="M4 12l1.5 1.5L8 11"/><path d="M4 19l1.5 1.5L8 18"/></svg></span>كويز اللغة العربية</b><span>٢٠٩ أسئلة · بدون تسجيل · النتيجة فورًا</span></a>
+      <a class="card gold wide" href="bank-arabic.pdf"><b><span class="ic"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 13h6M10 17h6"/></svg></span>بنك أسئلة اللغة العربية</b><span>٢٠٩ سؤال بالإجابات · PDF</span></a>
     </div>
     <h2 class="sec">مذكرات الشرح</h2>
-    <p class="hint">مذكرات الوحدات الثلاث ونماذج الوزارة الاسترشادية — PDF على درايف.</p>
+    <p class="hint">مذكرات الوحدات الثلاث — PDF على درايف.</p>
     <div class="cards">
-      <a class="card" href="https://drive.google.com/file/d/18fowKqIuBorW1sDI8YUsGoEIQYLh4oJo/view"><b>مذكرة الوحدة الأولى</b><span>شرح وقواعد · PDF</span></a>
-      <a class="card" href="https://drive.google.com/file/d/1gAawHyE3c4oPuXnuT1xAA8o9Q5SbKUiV/view"><b>مذكرة الوحدة الثانية</b><span>شرح وقواعد · PDF</span></a>
-      <a class="card" href="https://drive.google.com/file/d/1J-Pz2NMgWY73jPCbS_3XOGDnN1go9e8y/view"><b>مذكرة الوحدة الثالثة</b><span>شرح وقواعد · PDF</span></a>
-      <a class="card" href="https://drive.google.com/file/d/1qfhkJjz9lP7PLr4a8hSvAo1QWuSUpBKj/view"><b>نماذج الوزارة الاسترشادية</b><span>مراجعة نهائية · PDF</span></a>
+      <a class="card" href="https://drive.google.com/file/d/18fowKqIuBorW1sDI8YUsGoEIQYLh4oJo/view"><b><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 016.5 3H19v15H6.5A2.5 2.5 0 004 20.5z"/><path d="M8 7h7M8 11h7"/></svg></span>مذكرة الوحدة الأولى</b><span>شرح وقواعد · PDF</span></a>
+      <a class="card" href="https://drive.google.com/file/d/1gAawHyE3c4oPuXnuT1xAA8o9Q5SbKUiV/view"><b><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 016.5 3H19v15H6.5A2.5 2.5 0 004 20.5z"/><path d="M8 7h7M8 11h7"/></svg></span>مذكرة الوحدة الثانية</b><span>شرح وقواعد · PDF</span></a>
+      <a class="card" href="https://drive.google.com/file/d/1J-Pz2NMgWY73jPCbS_3XOGDnN1go9e8y/view"><b><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 016.5 3H19v15H6.5A2.5 2.5 0 004 20.5z"/><path d="M8 7h7M8 11h7"/></svg></span>مذكرة الوحدة الثالثة</b><span>شرح وقواعد · PDF</span></a>
     </div>
     <h2 class="sec">فيديوهات الشرح</h2>
-    <div class="cards">
-      <a class="card wide" href="https://drive.google.com/drive/folders/1Z_71UYAYMeoAioA_0qLIUTsnWcUW2UR4"><b>فيديوهات شرح العربي — الوحدات الثلاث</b><span>شرح كل درس بالفيديو · بتفتح من درايف</span></a>
+    <p class="hint">دوس على أي فيديو وهو بيشتغل هنا في نفس الصفحة — من غير ما تخرج منها.</p>
+    <div class="vgrid">
+      <div class="vcard" data-src="videos/ar-u1.mp4">
+        <button class="vthumb" type="button" aria-label="شغّل: الوحدة الأولى — قيم تحمي شبابنا">
+          <img src="videos/p-ar-u1.jpg" alt="" loading="lazy">
+          <span class="playicon"><i>▶</i></span>
+          <span class="vdur">16:12</span>
+        </button>
+        <div class="vmeta"><b>الوحدة الأولى — قيم تحمي شبابنا</b><span>بيشتغل هنا في الصفحة</span></div>
+      </div>
+      <div class="vcard" data-src="videos/ar-u2.mp4">
+        <button class="vthumb" type="button" aria-label="شغّل: الوحدة الثانية — نحو تفكير سليم">
+          <img src="videos/p-ar-u2.jpg" alt="" loading="lazy">
+          <span class="playicon"><i>▶</i></span>
+          <span class="vdur">26:49</span>
+        </button>
+        <div class="vmeta"><b>الوحدة الثانية — نحو تفكير سليم</b><span>بيشتغل هنا في الصفحة</span></div>
+      </div>
+      <div class="vcard" data-src="videos/ar-u3.mp4">
+        <button class="vthumb" type="button" aria-label="شغّل: الوحدة الثالثة — أنا والمستقبل">
+          <img src="videos/p-ar-u3.jpg" alt="" loading="lazy">
+          <span class="playicon"><i>▶</i></span>
+          <span class="vdur">28:43</span>
+        </button>
+        <div class="vmeta"><b>الوحدة الثالثة — أنا والمستقبل</b><span>بيشتغل هنا في الصفحة</span></div>
+      </div>
     </div>
   </section>
   <section id="view-social" class="view">
@@ -300,16 +400,48 @@ footer a{color:#BBD6EA}
     <h2 class="sec">الدراسات الاجتماعية — الصف الثالث الإعدادي</h2>
     <p class="hint">الترم الأول · الكويز، المذكرة، بنك الأسئلة، وفيديوهات الشرح — الدراسات بس.</p>
     <div class="cards">
-      <a class="card gold wide" href="https://tdc-dekernes.github.io/social-quiz/"><b>كويز الدراسات الاجتماعية</b><span>٩٩ سؤالًا · بدون تسجيل · النتيجة فورًا</span></a>
-      <a class="card gold wide" href="bank-social.pdf"><b>بنك أسئلة الدراسات الاجتماعية</b><span>٩٩ سؤالًا بالإجابات · PDF</span></a>
+      <a class="card gold wide" href="https://tdc-dekernes.github.io/social-quiz/"><b><span class="ic"><svg viewBox="0 0 24 24"><path d="M9 5h9M9 12h9M9 19h9"/><path d="M4 5l1.5 1.5L8 4"/><path d="M4 12l1.5 1.5L8 11"/><path d="M4 19l1.5 1.5L8 18"/></svg></span>كويز الدراسات الاجتماعية</b><span>٩٩ سؤالًا · بدون تسجيل · النتيجة فورًا</span></a>
+      <a class="card gold wide" href="bank-social.pdf"><b><span class="ic"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 13h6M10 17h6"/></svg></span>بنك أسئلة الدراسات الاجتماعية</b><span>٩٩ سؤالًا بالإجابات · PDF</span></a>
     </div>
     <h2 class="sec">مذكرة الشرح</h2>
     <div class="cards">
-      <a class="card wide" href="https://drive.google.com/file/d/1L7m8vTRC5mztcTYuuuD5--tttwsyQD7y/view"><b>مذكرة الدراسات الاجتماعية — الترم الأول</b><span>التاريخ والجغرافيا · PDF على درايف</span></a>
+      <a class="card wide" href="https://drive.google.com/file/d/1L7m8vTRC5mztcTYuuuD5--tttwsyQD7y/view"><b><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 016.5 3H19v15H6.5A2.5 2.5 0 004 20.5z"/><path d="M8 7h7M8 11h7"/></svg></span>مذكرة الدراسات الاجتماعية — الترم الأول</b><span>التاريخ والجغرافيا · PDF على درايف</span></a>
     </div>
     <h2 class="sec">فيديوهات الشرح</h2>
-    <div class="cards">
-      <a class="card wide" href="https://drive.google.com/drive/folders/1U331YHBHrNrH6fOLw0meQQYamVb0hhiT"><b>فيديوهات شرح الدراسات — الوحدات الأربع</b><span>شرح كل درس بالفيديو · بتفتح من درايف</span></a>
+    <p class="hint">دوس على أي فيديو وهو بيشتغل هنا في نفس الصفحة — من غير ما تخرج منها.</p>
+    <div class="vgrid">
+      <div class="vcard" data-src="videos/ss-u1.mp4">
+        <button class="vthumb" type="button" aria-label="شغّل: الوحدة الأولى — دراسات">
+          <img src="videos/p-ss-u1.jpg" alt="" loading="lazy">
+          <span class="playicon"><i>▶</i></span>
+          <span class="vdur">14:10</span>
+        </button>
+        <div class="vmeta"><b>الوحدة الأولى — دراسات</b><span>بيشتغل هنا في الصفحة</span></div>
+      </div>
+      <div class="vcard" data-src="videos/ss-u2.mp4">
+        <button class="vthumb" type="button" aria-label="شغّل: الوحدة الثانية — دراسات">
+          <img src="videos/p-ss-u2.jpg" alt="" loading="lazy">
+          <span class="playicon"><i>▶</i></span>
+          <span class="vdur">15:33</span>
+        </button>
+        <div class="vmeta"><b>الوحدة الثانية — دراسات</b><span>بيشتغل هنا في الصفحة</span></div>
+      </div>
+      <div class="vcard" data-src="videos/ss-u3.mp4">
+        <button class="vthumb" type="button" aria-label="شغّل: الوحدة الثالثة — دراسات">
+          <img src="videos/p-ss-u3.jpg" alt="" loading="lazy">
+          <span class="playicon"><i>▶</i></span>
+          <span class="vdur">14:19</span>
+        </button>
+        <div class="vmeta"><b>الوحدة الثالثة — دراسات</b><span>بيشتغل هنا في الصفحة</span></div>
+      </div>
+      <div class="vcard" data-src="videos/ss-u4.mp4">
+        <button class="vthumb" type="button" aria-label="شغّل: الوحدة الرابعة — دراسات">
+          <img src="videos/p-ss-u4.jpg" alt="" loading="lazy">
+          <span class="playicon"><i>▶</i></span>
+          <span class="vdur">12:30</span>
+        </button>
+        <div class="vmeta"><b>الوحدة الرابعة — دراسات</b><span>بيشتغل هنا في الصفحة</span></div>
+      </div>
     </div>
   </section>
 </main>
@@ -355,6 +487,24 @@ footer a{color:#BBD6EA}
     c.innerHTML=out.join('');
     window.scrollTo(0,0);
   }
+  document.addEventListener('click', function(ev){
+    var btn = ev.target.closest ? ev.target.closest('.vthumb') : null;
+    if(!btn) return;
+    var card = btn.closest('.vcard');
+    var src = card.getAttribute('data-src');
+    var img = btn.querySelector('img');
+    var poster = img ? img.getAttribute('src') : '';
+    var v = document.createElement('video');
+    v.setAttribute('controls','');
+    v.setAttribute('playsinline','');
+    v.setAttribute('preload','auto');
+    if(poster) v.setAttribute('poster', poster);
+    v.src = src;
+    card.insertBefore(v, card.firstChild);
+    btn.remove();
+    var pr = v.play();
+    if(pr && pr.catch) pr.catch(function(){});
+  });
   window.addEventListener('hashchange', show);
   show();
 })();
