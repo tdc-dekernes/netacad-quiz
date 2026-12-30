@@ -180,6 +180,7 @@ footer a{color:#BBD6EA}
         <div class="pills">
           <a class="pill" href="#arabic"><i style="background:#3A94A4"></i>اللغة العربية</a>
           <a class="pill" href="#social"><i style="background:#EB9440"></i>الدراسات الاجتماعية</a>
+          <a class="pill" href="#english"><i style="background:#7D6DF0"></i>اللغة الإنجليزية</a>
         </div>
         <p class="note">شهادة نتيجة بعد كل كويز</p>
         <a class="cta" href="#subjects">ادخل على الأنشطة الصفية <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></a>
@@ -413,6 +414,7 @@ footer a{color:#BBD6EA}
     <div class="cards">
       <a class="card gold wide" href="#arabic"><b><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 4l8 4-8 4-8-4z"/><path d="M6 10v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg></span>اللغة العربية</b><span>كويز ٢٠٩ أسئلة · مذكرات الوحدات · بنك أسئلة · فيديوهات شرح</span></a>
       <a class="card gold wide" href="#social"><b><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 4l8 4-8 4-8-4z"/><path d="M6 10v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg></span>الدراسات الاجتماعية</b><span>كويز ٩٩ سؤالًا · مذكرة الترم · بنك أسئلة · فيديوهات شرح</span></a>
+      <a class="card gold wide" href="#english"><b><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 4l8 4-8 4-8-4z"/><path d="M6 10v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg></span>اللغة الإنجليزية</b><span>كويز ٣٦٩ سؤالًا · بنك أسئلة</span></a>
     </div>
   </section>
   <section id="view-arabic" class="view">
@@ -508,6 +510,15 @@ footer a{color:#BBD6EA}
       </div>
     </div>
   </section>
+  <section id="view-english" class="view">
+    <a class="back" href="#subjects">→ رجوع للمواد</a>
+    <h2 class="sec">اللغة الإنجليزية — الصف الثالث الإعدادي</h2>
+    <p class="hint">كويز تدريبي على نماذج الوزارة الاسترشادية — الإنجليزي بس.</p>
+    <div class="cards">
+      <a class="card gold wide" href="https://tdc-dekernes.github.io/english-quiz/"><b><span class="ic"><svg viewBox="0 0 24 24"><path d="M9 5h9M9 12h9M9 19h9"/><path d="M4 5l1.5 1.5L8 4"/><path d="M4 12l1.5 1.5L8 11"/><path d="M4 19l1.5 1.5L8 18"/></svg></span>كويز اللغة الإنجليزية</b><span>٣٦٩ سؤالًا · بدون تسجيل · النتيجة فورًا</span></a>
+      <a class="card gold wide" href="https://drive.google.com/file/d/1VHNjlS1ElLIgkfy8KkgkzxPNeeXAp088/view"><b><span class="ic"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 13h6M10 17h6"/></svg></span>بنك أسئلة اللغة الإنجليزية</b><span>٢٧٦ سؤالًا بالإجابات · PDF على درايف</span></a>
+    </div>
+  </section>
 </main>
 <footer>
   <div class="wrap">
@@ -524,7 +535,7 @@ footer a{color:#BBD6EA}
 
 <script>
 (function(){
-  var views=['home','initiative','tracks','quizzes','modules','steps','videos','subjects','arabic','social'];
+  var views=['home','initiative','tracks','quizzes','modules','steps','videos','subjects','arabic','social','english'];
   var trail={
     home:[['الرئيسية',null]],
     initiative:[['الرئيسية','#home'],['مبادرة مليون رخصة دولية',null]],
@@ -535,7 +546,8 @@ footer a{color:#BBD6EA}
     videos:[['الرئيسية','#home'],['المبادرة','#initiative'],['فيديوهات الشرح',null]],
     subjects:[['الرئيسية','#home'],['أنشطة صفية — دروس وكويزات المواد',null]],
     arabic:[['الرئيسية','#home'],['أنشطة صفية','#subjects'],['اللغة العربية',null]],
-    social:[['الرئيسية','#home'],['أنشطة صفية','#subjects'],['الدراسات الاجتماعية',null]]
+    social:[['الرئيسية','#home'],['أنشطة صفية','#subjects'],['الدراسات الاجتماعية',null]],
+    english:[['الرئيسية','#home'],['أنشطة صفية','#subjects'],['اللغة الإنجليزية',null]]
   };
   function show(){
     var h=(location.hash||'#home').replace('#','');
